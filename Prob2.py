@@ -6,10 +6,11 @@ class ParkingSpot:
         self.floor = floor
         self.spot = spot
 
-    def __lt__(self, other):
-        if self.floor == other.floor:
-            return self.spot < other.spot
-        return self.floor < other.floor
+    def __lt__(self, other):    # the heap holds ParkingSpot objects, and Python's < doesn't know how to compare them, so we define it
+        #(in adding self is new ele)
+        if self.floor == other.floor:             # same floor:
+            return self.spot < other.spot         #   True if self has the lower spot number (in adding self is new ele)
+        return self.floor < other.floor           # different floors: True if self is on the lower floor
 
     def __str__(self):
         return 'Floor: {}, Spot: {}'.format(self.floor, self.spot)
